@@ -71,3 +71,4 @@
 {"ts": "2026-12-07 15:10:04", "date": "2026-12-04", "model_start": "2026-08-12", "model_cum_pct": 3.74, "model_holding": "513120", "n_trades": 0}
 {"ts": "2026-12-08 15:10:05", "date": "2026-12-07", "model_start": "2026-08-12", "model_cum_pct": 4.91, "model_holding": "159915", "n_trades": 0}
 {"ts": "2026-12-09 15:10:04", "date": "2026-12-08", "model_start": "2026-08-12", "model_cum_pct": 6.27, "model_holding": "159915", "n_trades": 0}
+{"ts": "2026-12-10 15:10:05", "date": "2026-12-09", "model_start": "2026-08-12", "model_cum_pct": 4.91, "model_holding": "159915", "n_trades": 0}
