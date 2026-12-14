@@ -1,0 +1,342 @@
+{
+  "start": "2026-09-29",
+  "end": "2026-12-14",
+  "metrics": {
+    "observations": 50,
+    "intervals": 49,
+    "total_return": -0.023231949925365925,
+    "switches": 10,
+    "fee_drag": 0.001955686710089055,
+    "max_drawdown": -0.1802277463538775,
+    "peak_trough_dates": [
+      "2026-10-09",
+      "2026-11-26"
+    ],
+    "current_drawdown": -0.054976911552791496,
+    "best_two": [
+      [
+        0.08930232558139539,
+        "2026-11-27",
+        "563300"
+      ],
+      [
+        0.08922558922558932,
+        "2026-11-04",
+        "588080"
+      ]
+    ],
+    "worst_two": [
+      [
+        -0.04255319148936154,
+        "2026-11-25",
+        "563300"
+      ],
+      [
+        -0.03454850387883268,
+        "2026-10-22",
+        "159915"
+      ]
+    ],
+    "return_if_best_two_flat": -0.17676243586947638
+  },
+  "segments": [
+    {
+      "start": "2026-09-29",
+      "end": "2026-10-15",
+      "code": "513100",
+      "closed": true,
+      "intervals": 7,
+      "dip_channel": null,
+      "net_return": 0.0006611541774332874,
+      "contribution": 0.0006611541774332874,
+      "peak_return": 0.03359173126614978,
+      "low_return": 0.0,
+      "from_peak_to_end": -0.03186033333333316
+    },
+    {
+      "start": "2026-10-15",
+      "end": "2026-10-22",
+      "code": "159915",
+      "closed": true,
+      "intervals": 5,
+      "dip_channel": "量能恐慌",
+      "net_return": -0.06494554561717358,
+      "contribution": -0.06498848463596407,
+      "peak_return": 0.0,
+      "low_return": -0.06494554561717358,
+      "from_peak_to_end": -0.06494554561717358
+    },
+    {
+      "start": "2026-10-22",
+      "end": "2026-10-30",
+      "code": "513100",
+      "closed": true,
+      "intervals": 6,
+      "dip_channel": null,
+      "net_return": -0.009928261831048335,
+      "contribution": -0.009289603251363632,
+      "peak_return": 0.020344980097302123,
+      "low_return": -0.009928261831048335,
+      "from_peak_to_end": -0.029669614217598728
+    },
+    {
+      "start": "2026-10-30",
+      "end": "2026-11-06",
+      "code": "588080",
+      "closed": true,
+      "intervals": 5,
+      "dip_channel": "深跌",
+      "net_return": 0.06567506255212696,
+      "contribution": 0.060840265825833795,
+      "peak_return": 0.09841534612176828,
+      "low_return": -0.00917431192660556,
+      "from_peak_to_end": -0.029806833712983982
+    },
+    {
+      "start": "2026-11-06",
+      "end": "2026-11-16",
+      "code": "513120",
+      "closed": true,
+      "intervals": 6,
+      "dip_channel": null,
+      "net_return": -0.04619564164648937,
+      "contribution": -0.04560541527548112,
+      "peak_return": 0.025827280064568026,
+      "low_return": -0.04619564164648937,
+      "from_peak_to_end": -0.07020959874114885
+    },
+    {
+      "start": "2026-11-16",
+      "end": "2026-11-23",
+      "code": "512400",
+      "closed": true,
+      "intervals": 5,
+      "dip_channel": "深跌",
+      "net_return": -0.03931933784800601,
+      "contribution": -0.03702379299598557,
+      "peak_return": 0.0015048908954100604,
+      "low_return": -0.060948081264108334,
+      "from_peak_to_end": -0.04076288504883541
+    },
+    {
+      "start": "2026-11-23",
+      "end": "2026-11-24",
+      "code": "513120",
+      "closed": true,
+      "intervals": 1,
+      "dip_channel": null,
+      "net_return": -0.0171457627118643,
+      "contribution": -0.01550995619798412,
+      "peak_return": 0.0,
+      "low_return": -0.0171457627118643,
+      "from_peak_to_end": -0.0171457627118643
+    },
+    {
+      "start": "2026-11-24",
+      "end": "2026-12-01",
+      "code": "563300",
+      "closed": true,
+      "intervals": 5,
+      "dip_channel": "量能恐慌",
+      "net_return": 0.06095797872340447,
+      "contribution": 0.05419677377471033,
+      "peak_return": 0.07801418439716312,
+      "low_return": -0.04698581560283688,
+      "from_peak_to_end": -0.015821874999999763
+    },
+    {
+      "start": "2026-12-01",
+      "end": "2026-12-07",
+      "code": "513120",
+      "closed": true,
+      "intervals": 4,
+      "dip_channel": null,
+      "net_return": 0.0264169717138103,
+      "contribution": 0.024918625947700224,
+      "peak_return": 0.029118136439268083,
+      "low_return": 0.0,
+      "from_peak_to_end": -0.002624737267583055
+    },
+    {
+      "start": "2026-12-07",
+      "end": "2026-12-14",
+      "code": "159915",
+      "closed": true,
+      "intervals": 5,
+      "dip_channel": "深跌",
+      "net_return": 0.008849913793103514,
+      "contribution": 0.008568482705734959,
+      "peak_return": 0.01551724137931032,
+      "low_return": 0.0,
+      "from_peak_to_end": -0.006565449915110322
+    }
+  ],
+  "attribution": {
+    "dip": {
+      "segments": 5,
+      "wins": 3,
+      "intervals": 25,
+      "compounded_return": 0.024626301428638087,
+      "contribution": 0.021593244674329437
+    },
+    "other": {
+      "segments": 5,
+      "wins": 2,
+      "intervals": 24,
+      "compounded_return": -0.0467080059210615,
+      "contribution": -0.04482519459969536
+    }
+  },
+  "accounts": {
+    "shadow_v12_r2.json": {
+      "projection_matches": true,
+      "same_dates_targets_nav": true
+    },
+    "shadow_v92.json": {
+      "projection_matches": true,
+      "same_dates_targets_nav": true
+    },
+    "shadow_v92_plus.json": {
+      "projection_matches": true,
+      "same_dates_targets_nav": true
+    },
+    "shadow_v10.json": {
+      "projection_matches": true,
+      "same_dates_targets_nav": true
+    }
+  },
+  "matched_primary_cards": 50,
+  "entry_premium_warnings": [
+    {
+      "date": "2026-09-29",
+      "code": "513100",
+      "card_premium_pct": 13.28
+    },
+    {
+      "date": "2026-10-22",
+      "code": "513100",
+      "card_premium_pct": 14.53
+    },
+    {
+      "date": "2026-11-23",
+      "code": "513120",
+      "card_premium_pct": 2.0
+    }
+  ],
+  "watchdog": {
+    "recorded_days": 50,
+    "unconfirmed_delivery": [
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-14"
+    ],
+    "zero_dual_source_checks": [
+      "2026-09-30",
+      "2026-10-09",
+      "2026-10-12",
+      "2026-10-15",
+      "2026-10-20",
+      "2026-10-23",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-14"
+    ]
+  },
+  "close_comparison": {
+    "start": "2026-09-29",
+    "end": "2026-12-11",
+    "marks_return": -0.021367247637901432,
+    "same_targets_at_close_return": -0.026130992836895905,
+    "buy_hold_close_return": {
+      "510300": -0.07903079710144922,
+      "511880": 0.0019035721721538668
+    },
+    "five_close_gross_after_switch": [
+      {
+        "date": "2026-10-15",
+        "sold": "513100",
+        "bought": "159915",
+        "sold_return": -0.025420077552779086,
+        "bought_return": -0.07626514611546686
+      },
+      {
+        "date": "2026-10-22",
+        "sold": "159915",
+        "bought": "513100",
+        "sold_return": -0.0219907407407407,
+        "bought_return": 0.0123784261715294
+      },
+      {
+        "date": "2026-10-30",
+        "sold": "513100",
+        "bought": "588080",
+        "sold_return": -0.036176864671728426,
+        "bought_return": 0.07892527287993256
+      },
+      {
+        "date": "2026-11-06",
+        "sold": "588080",
+        "bought": "513120",
+        "sold_return": 0.021011673151751342,
+        "bought_return": -0.018563357546408477
+      },
+      {
+        "date": "2026-11-16",
+        "sold": "513120",
+        "bought": "512400",
+        "sold_return": -0.05071851225697388,
+        "bought_return": -0.037537537537537524
+      },
+      {
+        "date": "2026-11-23",
+        "sold": "512400",
+        "bought": "513120",
+        "sold_return": 0.03432137285491432,
+        "bought_return": 0.06856634016028451
+      },
+      {
+        "date": "2026-11-24",
+        "sold": "513120",
+        "bought": "563300",
+        "sold_return": 0.09165154264972752,
+        "bought_return": 0.0622775800711739
+      },
+      {
+        "date": "2026-12-01",
+        "sold": "563300",
+        "bought": "513120",
+        "sold_return": -0.007537688442211143,
+        "bought_return": 0.04571903574397318
+      }
+    ]
+  }
+}
