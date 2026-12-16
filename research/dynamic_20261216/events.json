@@ -1,0 +1,260 @@
+{
+  "history": {
+    "start": "2014-01-02",
+    "end": "2026-09-24",
+    "stats": {
+      "positions": 311,
+      "exclusions": [
+        {
+          "code": "511880",
+          "start": "2014-01-02",
+          "end": "2014-06-24",
+          "channel": "ordinary",
+          "days": 114,
+          "closed": true,
+          "gross": 0.022858501219545913,
+          "excluded": "cash"
+        },
+        {
+          "code": "510500",
+          "start": "2015-03-26",
+          "end": "2015-04-15",
+          "channel": "ordinary",
+          "days": 13,
+          "closed": true,
+          "gross": 0.10518382296520423,
+          "excluded": "gap"
+        },
+        {
+          "code": "513100",
+          "start": "2026-09-15",
+          "end": "2026-09-24",
+          "channel": "ordinary",
+          "days": 7,
+          "closed": false,
+          "gross": 0.05282331511839655,
+          "excluded": "open"
+        }
+      ],
+      "ordinary": {
+        "n": 281,
+        "wins": 164,
+        "first_mean": 0.003598170096765736,
+        "mean": 0.01811341522759515,
+        "median": 0.006435006435006496,
+        "mean_peak": 0.04263525401311811,
+        "mean_giveback": 0.022958674970178762,
+        "had_gain": 229,
+        "green_to_red": 63
+      },
+      "dip": {
+        "n": 27,
+        "wins": 20,
+        "first_mean": 0.01972106484475273,
+        "mean": 0.029198831476240316,
+        "median": 0.029043280182232234,
+        "mean_peak": 0.04470813156446624,
+        "mean_giveback": 0.014944423778939227,
+        "had_gain": 26,
+        "green_to_red": 5
+      },
+      "drawdown_only_on_exit": 36,
+      "deep": {
+        "n": 8,
+        "wins": 7,
+        "first_mean": 0.026890739342601278,
+        "mean": 0.05913366618467936,
+        "median": 0.038558976414963975,
+        "mean_peak": 0.07214308007042236,
+        "mean_giveback": 0.012056998429971669,
+        "had_gain": 8,
+        "green_to_red": 1
+      },
+      "volume": {
+        "n": 18,
+        "wins": 12,
+        "first_mean": 0.017454348839193785,
+        "mean": 0.01734080907883492,
+        "median": 0.021617744261506977,
+        "mean_peak": 0.034529782950656056,
+        "mean_giveback": 0.016767407170476287,
+        "had_gain": 17,
+        "green_to_red": 4
+      },
+      "both": {
+        "n": 1,
+        "wins": 1,
+        "first_mean": 0.0031645569620253333,
+        "mean": 0.0031645569620251113,
+        "median": 0.0031645569620251113,
+        "mean_peak": 0.00843881856540074,
+        "mean_giveback": 0.005230125523012608,
+        "had_gain": 1,
+        "green_to_red": 0
+      },
+      "shock": {
+        "n": 6,
+        "next_mean": -0.0009464650306561517,
+        "mean_days": 2.3333333333333335,
+        "mean_to_exit": 0.02844321008291852,
+        "beat_cash": 4,
+        "mean_excess": 0.028241015528841045,
+        "median_excess": 0.03319351316059582
+      },
+      "slide": {
+        "n": 0
+      },
+      "rebound": {
+        "n": 12,
+        "next_mean": -0.004492203032442067,
+        "mean_days": 2.1666666666666665,
+        "mean_to_exit": 0.001133583474488405,
+        "beat_cash": 8,
+        "mean_excess": 0.0008955401979804933,
+        "median_excess": 0.002035953195887452
+      },
+      "drawdown": {
+        "n": 120,
+        "next_mean": 0.0009529429935930497,
+        "mean_days": 10.508333333333333,
+        "mean_to_exit": 0.013032417739298995,
+        "beat_cash": 66,
+        "mean_excess": 0.012056362453401113,
+        "median_excess": 0.004116446617111524
+      },
+      "drawdown_mom5_positive": {
+        "n": 66,
+        "next_mean": 0.0023293311420657568,
+        "mean_days": 9.893939393939394,
+        "mean_to_exit": 0.01293983122473508,
+        "beat_cash": 39,
+        "mean_excess": 0.01201992484483708,
+        "median_excess": 0.005987446418390774
+      },
+      "drawdown_mom5_nonpositive": {
+        "n": 54,
+        "next_mean": -0.0007293091878735922,
+        "mean_days": 11.25925925925926,
+        "mean_to_exit": 0.013145579034877113,
+        "beat_cash": 27,
+        "mean_excess": 0.012100897308312708,
+        "median_excess": 0.00012363640981827295
+      }
+    }
+  },
+  "recent": {
+    "start": "2026-09-29",
+    "end": "2026-12-14",
+    "stats": {
+      "positions": 11,
+      "exclusions": [
+        {
+          "code": "513120",
+          "start": "2026-12-14",
+          "end": "2026-12-14",
+          "channel": "ordinary",
+          "days": 0,
+          "closed": false,
+          "gross": 0.0,
+          "excluded": "open"
+        }
+      ],
+      "ordinary": {
+        "n": 5,
+        "wins": 1,
+        "first_mean": 0.0020420679966841825,
+        "mean": -0.009917522146724167,
+        "median": -0.010167992926613856,
+        "mean_peak": 0.022034896247453382,
+        "mean_giveback": 0.03119096075364396,
+        "had_gain": 4,
+        "green_to_red": 3
+      },
+      "dip": {
+        "n": 5,
+        "wins": 3,
+        "first_mean": -0.0020830624771152493,
+        "mean": 0.007204171790654845,
+        "median": 0.008620689655172153,
+        "mean_peak": 0.04001223048801701,
+        "mean_giveback": 0.03202668008566554,
+        "had_gain": 3,
+        "green_to_red": 0
+      },
+      "drawdown_only_on_exit": 2,
+      "deep": {
+        "n": 3,
+        "wins": 2,
+        "first_mean": 0.012486026806794595,
+        "mean": 0.016669474999189065,
+        "median": 0.008620689655172153,
+        "mean_peak": 0.040293219259387815,
+        "mean_giveback": 0.022734870151552622,
+        "had_gain": 2,
+        "green_to_red": 0
+      },
+      "volume": {
+        "n": 2,
+        "wins": 1,
+        "first_mean": -0.023936696402980018,
+        "mean": -0.0069937830221464825,
+        "median": -0.0069937830221464825,
+        "mean_peak": 0.039590747330960796,
+        "mean_giveback": 0.04596439498683491,
+        "had_gain": 1,
+        "green_to_red": 0
+      },
+      "both": {
+        "n": 0
+      },
+      "shock": {
+        "n": 2,
+        "next_mean": 0.05541709426770269,
+        "mean_days": 3.5,
+        "mean_to_exit": 0.09973350799948921,
+        "beat_cash": 2,
+        "mean_excess": 0.09955524348571054,
+        "median_excess": 0.09955524348571054
+      },
+      "slide": {
+        "n": 2,
+        "next_mean": -0.03676446219185581,
+        "mean_days": 1.5,
+        "mean_to_exit": -0.02112724561640622,
+        "beat_cash": 1,
+        "mean_excess": -0.021275894907911264,
+        "median_excess": -0.021275894907911264
+      },
+      "rebound": {
+        "n": 2,
+        "next_mean": -0.0020714532655070617,
+        "mean_days": 1.5,
+        "mean_to_exit": -0.014360239747841952,
+        "beat_cash": 0,
+        "mean_excess": -0.014533598263729353,
+        "median_excess": -0.014533598263729353
+      },
+      "drawdown": {
+        "n": 1,
+        "next_mean": -0.027138157894736725,
+        "mean_days": 1,
+        "mean_to_exit": -0.027138157894736725,
+        "beat_cash": 0,
+        "mean_excess": -0.027237181521774012,
+        "median_excess": -0.027237181521774012
+      },
+      "drawdown_mom5_positive": {
+        "n": 0
+      },
+      "drawdown_mom5_nonpositive": {
+        "n": 1,
+        "next_mean": -0.027138157894736725,
+        "mean_days": 1,
+        "mean_to_exit": -0.027138157894736725,
+        "beat_cash": 0,
+        "mean_excess": -0.027237181521774012,
+        "median_excess": -0.027237181521774012
+      }
+    }
+  }
+}

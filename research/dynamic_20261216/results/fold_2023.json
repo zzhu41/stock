@@ -1,0 +1,994 @@
+{
+  "end": "2023-12-29",
+  "chosen": "B4T6",
+  "development_pass": [],
+  "ranking": [
+    {
+      "name": "B4T6",
+      "eligible": true,
+      "failures": [
+        "primary"
+      ],
+      "worst": 0.9637129893828466,
+      "mean": 0.9728062583372387,
+      "dips": 20,
+      "top_cuts": 25
+    },
+    {
+      "name": "B1T1",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_drawdown",
+        "lag_drawdown"
+      ],
+      "worst": 0.9525298628632292,
+      "mean": 0.9683555290016925,
+      "dips": 20,
+      "top_cuts": 80
+    },
+    {
+      "name": "B2T6",
+      "eligible": true,
+      "failures": [
+        "primary"
+      ],
+      "worst": 0.9516620097648171,
+      "mean": 0.9770198616096384,
+      "dips": 20,
+      "top_cuts": 25
+    },
+    {
+      "name": "B2T7",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth"
+      ],
+      "worst": 0.9512356412987634,
+      "mean": 0.9612022127847646,
+      "dips": 20,
+      "top_cuts": 33
+    },
+    {
+      "name": "B1T6",
+      "eligible": true,
+      "failures": [
+        "primary"
+      ],
+      "worst": 0.9502461127660217,
+      "mean": 0.9803440079503206,
+      "dips": 20,
+      "top_cuts": 25
+    },
+    {
+      "name": "B2T1",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_drawdown",
+        "lag_drawdown"
+      ],
+      "worst": 0.9498451246163444,
+      "mean": 0.9650627890586034,
+      "dips": 20,
+      "top_cuts": 80
+    },
+    {
+      "name": "B1T7",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "lag_growth"
+      ],
+      "worst": 0.949819883918457,
+      "mean": 0.9645142531996979,
+      "dips": 20,
+      "top_cuts": 33
+    },
+    {
+      "name": "B1T4",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "open_growth"
+      ],
+      "worst": 0.9405905999860356,
+      "mean": 0.9613841873432067,
+      "dips": 20,
+      "top_cuts": 87
+    },
+    {
+      "name": "B4T7",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "lag_growth"
+      ],
+      "worst": 0.9379472811820043,
+      "mean": 0.957009930957726,
+      "dips": 20,
+      "top_cuts": 33
+    },
+    {
+      "name": "B4T1",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown"
+      ],
+      "worst": 0.9368506185623444,
+      "mean": 0.9610041900266155,
+      "dips": 20,
+      "top_cuts": 80
+    },
+    {
+      "name": "B2T4",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "open_growth"
+      ],
+      "worst": 0.9328628949975865,
+      "mean": 0.9580969869865883,
+      "dips": 20,
+      "top_cuts": 87
+    },
+    {
+      "name": "B4T4",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "open_growth"
+      ],
+      "worst": 0.919424334652533,
+      "mean": 0.9540746945654179,
+      "dips": 20,
+      "top_cuts": 87
+    },
+    {
+      "name": "B1T5",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2018",
+        "open_growth",
+        "open_drawdown",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.9135359549247143,
+      "mean": 0.929284186589341,
+      "dips": 20,
+      "top_cuts": 87
+    },
+    {
+      "name": "B5T4",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "open_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.910549401721112,
+      "mean": 0.9355632868553282,
+      "dips": 20,
+      "top_cuts": 87
+    },
+    {
+      "name": "B1T2",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2018",
+        "open_growth",
+        "open_2018",
+        "lag_growth"
+      ],
+      "worst": 0.908651066975513,
+      "mean": 0.935034183107277,
+      "dips": 20,
+      "top_cuts": 92
+    },
+    {
+      "name": "B2T5",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2018",
+        "open_growth",
+        "open_drawdown",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.9058846874839112,
+      "mean": 0.9260255466767977,
+      "dips": 20,
+      "top_cuts": 87
+    },
+    {
+      "name": "B2T2",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2018",
+        "open_growth",
+        "open_2018",
+        "lag_growth"
+      ],
+      "worst": 0.9010668400123021,
+      "mean": 0.9317642804228042,
+      "dips": 20,
+      "top_cuts": 92
+    },
+    {
+      "name": "B4T5",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2018",
+        "open_growth",
+        "open_drawdown",
+        "lag_growth"
+      ],
+      "worst": 0.8925790528390738,
+      "mean": 0.9218344167890434,
+      "dips": 20,
+      "top_cuts": 87
+    },
+    {
+      "name": "B4T2",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2018",
+        "open_growth",
+        "open_2018",
+        "lag_growth"
+      ],
+      "worst": 0.88787778946391,
+      "mean": 0.9275499028741728,
+      "dips": 20,
+      "top_cuts": 92
+    },
+    {
+      "name": "B5T1",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "open_growth",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.8790228682355046,
+      "mean": 0.947501171114689,
+      "dips": 20,
+      "top_cuts": 80
+    },
+    {
+      "name": "B3T4",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "open_growth",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.8771862252894215,
+      "mean": 0.9218834789999145,
+      "dips": 20,
+      "top_cuts": 87
+    },
+    {
+      "name": "B5T6",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.8759692322074659,
+      "mean": 0.9561156068739665,
+      "dips": 20,
+      "top_cuts": 25
+    },
+    {
+      "name": "B5T7",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "open_growth",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.8755647460485996,
+      "mean": 0.9380971227221643,
+      "dips": 20,
+      "top_cuts": 33
+    },
+    {
+      "name": "B2T3",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_2014",
+        "open_growth",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.8754614074413148,
+      "mean": 0.9197088614805873,
+      "dips": 20,
+      "top_cuts": 103
+    },
+    {
+      "name": "B1T3",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_2014",
+        "open_growth",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.874111261657763,
+      "mean": 0.92304864998992,
+      "dips": 20,
+      "top_cuts": 103
+    },
+    {
+      "name": "B5T5",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_2018",
+        "open_growth",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.8585552054354415,
+      "mean": 0.9081965871443604,
+      "dips": 20,
+      "top_cuts": 87
+    },
+    {
+      "name": "B5T2",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_2018",
+        "open_growth",
+        "open_2018",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.8498701921450299,
+      "mean": 0.9076805140239894,
+      "dips": 20,
+      "top_cuts": 92
+    },
+    {
+      "name": "B3T1",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "open_growth",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.847199211708088,
+      "mean": 0.9326169054677633,
+      "dips": 20,
+      "top_cuts": 80
+    },
+    {
+      "name": "B3T6",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.8437956195375687,
+      "mean": 0.942644794305137,
+      "dips": 20,
+      "top_cuts": 25
+    },
+    {
+      "name": "B3T7",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "open_growth",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.8434050477719388,
+      "mean": 0.9246804788686149,
+      "dips": 20,
+      "top_cuts": 33
+    },
+    {
+      "name": "B4T3",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2014",
+        "open_growth",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.8354425045776203,
+      "mean": 0.9001055128345596,
+      "dips": 20,
+      "top_cuts": 103
+    },
+    {
+      "name": "B3T5",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_2014",
+        "close_2018",
+        "open_growth",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.8273795910582707,
+      "mean": 0.8935777738358898,
+      "dips": 20,
+      "top_cuts": 87
+    },
+    {
+      "name": "B3T2",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_2018",
+        "open_growth",
+        "open_2018",
+        "lag_growth",
+        "lag_drawdown"
+      ],
+      "worst": 0.818594390929288,
+      "mean": 0.8946042218202641,
+      "dips": 20,
+      "top_cuts": 92
+    },
+    {
+      "name": "B5T3",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_2014",
+        "open_growth",
+        "open_2014",
+        "lag_growth",
+        "lag_drawdown",
+        "lag_2014"
+      ],
+      "worst": 0.8066385401489256,
+      "mean": 0.8860416379224308,
+      "dips": 20,
+      "top_cuts": 103
+    },
+    {
+      "name": "B8T1",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2021",
+        "open_growth",
+        "open_2021",
+        "lag_growth",
+        "lag_2021"
+      ],
+      "worst": 0.7995379807569029,
+      "mean": 0.8728478012986848,
+      "dips": 18,
+      "top_cuts": 82
+    },
+    {
+      "name": "B8T6",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2021",
+        "open_growth",
+        "lag_growth",
+        "lag_2021"
+      ],
+      "worst": 0.7885001440753522,
+      "mean": 0.8627697198898912,
+      "dips": 18,
+      "top_cuts": 23
+    },
+    {
+      "name": "B3T3",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2014",
+        "open_growth",
+        "open_2014",
+        "lag_growth",
+        "lag_drawdown",
+        "lag_2014"
+      ],
+      "worst": 0.7783154755147947,
+      "mean": 0.8616845483319591,
+      "dips": 20,
+      "top_cuts": 103
+    },
+    {
+      "name": "B8T7",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2021",
+        "open_growth",
+        "open_2021",
+        "lag_growth",
+        "lag_2021"
+      ],
+      "worst": 0.7544052530443563,
+      "mean": 0.8464669890804523,
+      "dips": 18,
+      "top_cuts": 33
+    },
+    {
+      "name": "B8T4",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2014",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "lag_2021"
+      ],
+      "worst": 0.7524631552483929,
+      "mean": 0.8570468798636957,
+      "dips": 18,
+      "top_cuts": 89
+    },
+    {
+      "name": "B8T2",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2014",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_2021"
+      ],
+      "worst": 0.7208847949934359,
+      "mean": 0.813666102476281,
+      "dips": 18,
+      "top_cuts": 93
+    },
+    {
+      "name": "B8T5",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2014",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_2021"
+      ],
+      "worst": 0.7052423427493316,
+      "mean": 0.8073342607426958,
+      "dips": 18,
+      "top_cuts": 87
+    },
+    {
+      "name": "B8T3",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2014",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_drawdown",
+        "lag_2021"
+      ],
+      "worst": 0.6623169236502695,
+      "mean": 0.7802734054970422,
+      "dips": 18,
+      "top_cuts": 104
+    },
+    {
+      "name": "B6T7",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_2018",
+        "lag_2021"
+      ],
+      "worst": 0.4415505703303523,
+      "mean": 0.6146312135629677,
+      "dips": 52,
+      "top_cuts": 28
+    },
+    {
+      "name": "B6T6",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_2018",
+        "lag_2021"
+      ],
+      "worst": 0.42809166604628485,
+      "mean": 0.6128555836142978,
+      "dips": 52,
+      "top_cuts": 25
+    },
+    {
+      "name": "B6T1",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_2018",
+        "lag_2021"
+      ],
+      "worst": 0.42305352427256954,
+      "mean": 0.609375618460248,
+      "dips": 52,
+      "top_cuts": 68
+    },
+    {
+      "name": "B6T4",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_2018",
+        "lag_2021"
+      ],
+      "worst": 0.40658858788252983,
+      "mean": 0.6072848920128686,
+      "dips": 52,
+      "top_cuts": 82
+    },
+    {
+      "name": "B6T5",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_2018",
+        "lag_2021"
+      ],
+      "worst": 0.40607965461551015,
+      "mean": 0.5905802811036754,
+      "dips": 52,
+      "top_cuts": 70
+    },
+    {
+      "name": "B6T2",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_2018",
+        "lag_2021"
+      ],
+      "worst": 0.4047265086118923,
+      "mean": 0.5844981298204465,
+      "dips": 52,
+      "top_cuts": 73
+    },
+    {
+      "name": "B6T3",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_2018",
+        "lag_2021"
+      ],
+      "worst": 0.395655230087131,
+      "mean": 0.5909784473390776,
+      "dips": 52,
+      "top_cuts": 92
+    },
+    {
+      "name": "B7T1",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2014",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2014",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_drawdown",
+        "lag_2014",
+        "lag_2021"
+      ],
+      "worst": 0.3552499543460062,
+      "mean": 0.456900167825703,
+      "dips": 84,
+      "top_cuts": 58
+    },
+    {
+      "name": "B7T6",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2014",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2014",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_drawdown",
+        "lag_2014",
+        "lag_2018",
+        "lag_2021"
+      ],
+      "worst": 0.3401512164756488,
+      "mean": 0.4559756829700692,
+      "dips": 84,
+      "top_cuts": 24
+    },
+    {
+      "name": "B7T2",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2014",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2014",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_drawdown",
+        "lag_2014",
+        "lag_2018",
+        "lag_2021"
+      ],
+      "worst": 0.32078349386570887,
+      "mean": 0.4153933467732517,
+      "dips": 84,
+      "top_cuts": 69
+    },
+    {
+      "name": "B7T7",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2014",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2014",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_drawdown",
+        "lag_2014",
+        "lag_2018",
+        "lag_2021"
+      ],
+      "worst": 0.31867813715416327,
+      "mean": 0.43256886660869454,
+      "dips": 84,
+      "top_cuts": 29
+    },
+    {
+      "name": "B7T4",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2014",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2014",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_drawdown",
+        "lag_2014",
+        "lag_2021"
+      ],
+      "worst": 0.3183434777858508,
+      "mean": 0.4365033485219332,
+      "dips": 84,
+      "top_cuts": 76
+    },
+    {
+      "name": "B7T5",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2014",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2014",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_drawdown",
+        "lag_2014",
+        "lag_2018",
+        "lag_2021"
+      ],
+      "worst": 0.31022219296503983,
+      "mean": 0.4221198849570953,
+      "dips": 84,
+      "top_cuts": 69
+    },
+    {
+      "name": "B7T3",
+      "eligible": true,
+      "failures": [
+        "primary",
+        "close_growth",
+        "close_drawdown",
+        "close_2014",
+        "close_2018",
+        "close_2021",
+        "open_growth",
+        "open_drawdown",
+        "open_2014",
+        "open_2018",
+        "open_2021",
+        "lag_growth",
+        "lag_drawdown",
+        "lag_2014",
+        "lag_2018",
+        "lag_2021"
+      ],
+      "worst": 0.3060489058321561,
+      "mean": 0.41613506099809644,
+      "dips": 84,
+      "top_cuts": 84
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "chosen": "B4T6",
+  "development_pass": [],
+  "validation_failures": [
+    "close1_growth",
+    "close11_growth"
+  ],
+  "qualified": false,
+  "prefix_audits": 2592,
+  "walk_gate": {
+    "2018": "B6T1",
+    "2019": "B6T1",
+    "2020": "B0T0",
+    "2021": "B0T0",
+    "2022": "B0T0",
+    "2023": "B0T0",
+    "2024": "B0T0",
+    "2025": "B0T0"
+  },
+  "walk_force": {
+    "2018": "B6T1",
+    "2019": "B6T1",
+    "2020": "B2T4",
+    "2021": "B2T4",
+    "2022": "B1T7",
+    "2023": "B1T7",
+    "2024": "B4T6",
+    "2025": "B4T6"
+  },
+  "universe": "V12-R2 original 11",
+  "clean_oos": false,
+  "production_modified": false
+}
