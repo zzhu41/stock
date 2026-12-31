@@ -151,6 +151,15 @@ def generate(now=None):
                                              account_states=checkpoints, updated_accounts=list(states),
                                              accounts_locked=True, validator=validate_commit,
                                              primary_version=signal_store.PRIMARY_VERSION)
+        # V14 is an independent observer. Preserve the exact raw quote set
+        # only AFTER a verified canonical commit; never fetch a second snapshot.
+        if (now is None and directory.resolve() == signal_store.SIGNALS.resolve()
+                and signal_store.primary_target(record)):
+            try:
+                from v14.runtime import save_inputs
+                save_inputs(quotes, record)
+            except Exception as exc:
+                print('V14 报价归档失败，原信号已提交', type(exc).__name__, file=sys.stderr)
         if errors:
             print('账户及消息已提交；以下投影待恢复: ' + ', '.join(errors))
     print(text)

@@ -40,7 +40,7 @@ class QuerySidecarTests(unittest.TestCase):
             for name in ("atomic_json", "atomic_text", "publish", "repair_projections"):
                 stack.enter_context(patch.object(push_signal.store, name, side_effect=AssertionError("Query cannot write")))
             stack.enter_context(patch.object(push_signal.urllib.request, "urlopen", side_effect=AssertionError("Query cannot send")))
-            card = push_signal.render_saved_query(str(self.root / "latest.txt"), now=now)
+            card = push_signal.render_saved_query(str(self.root / "latest.txt"), now=now, comparisons=True)
         self.assertEqual(before, {p.name: p.read_bytes() for p in self.root.iterdir()})
         return card
 
@@ -145,7 +145,7 @@ class QuerySidecarTests(unittest.TestCase):
                 "spec=importlib.util.spec_from_file_location('formatter',%r)\\n"
                 "module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)\\n"
                 "from datetime import datetime\\n"
-                "text=module.render_saved_query(path=%r,now=datetime(2026,9,28,14,50,30))\\n"
+                "text=module.render_saved_query(path=%r,comparisons=True,now=datetime(2026,9,28,14,50,30))\\n"
                 "assert '513100' in text and '影子建议标的:' in text\\n") % (
                     str(Path(push_signal.__file__).resolve()),str(self.root/"latest.txt"))
         # Actual newline source, not literal escaped Python tokens.

@@ -10,6 +10,8 @@
 用法: python3.8 push_signal.py
 信号生成后发送；记录送达状态、限次重试、成功后去重，失败返回非零。
 """
+from concurrent.futures import ThreadPoolExecutor
+import threading
 import base64
 import argparse
 import hashlib
@@ -287,7 +289,7 @@ def _section_markdown(version, section, info, now):
     return result
 
 
-def _summary_rows(sections, info, now):
+def _summary_rows(sections, info, now, versions=VERSIONS):
     """At-a-glance table rows derived from the SAME allowlist-parsed sections.
 
     Display only: rows never promote a stale/failed version into an actionable
@@ -295,7 +297,7 @@ def _summary_rows(sections, info, now):
     keep their original reason, mirroring the detailed cards below.
     """
     rows = []
-    for version in VERSIONS:
+    for version in versions:
         label = "**V12-R2(主)**" if version == PRIMARY_VERSION else version
         section = sections.get(version)
         state = _section_state(version, section, info, now)
@@ -327,8 +329,8 @@ def _summary_rows(sections, info, now):
     return rows
 
 
-def build_markdown(text, query=False, now=None, notices=None, detail=None):
-    """Main V12-R2 card only; no model/account work on query."""
+def build_markdown(text, query=False, now=None, notices=None, detail=None, comparisons=False):
+    """Main V12-R2 by default. Explicit offline comparison never re-runs models."""
     now = now or store.now_local()
     lines = text.splitlines()
     title = next((l.strip() for l in lines if "动量轮动信号" in l), "动量轮动信号")
@@ -358,7 +360,13 @@ def build_markdown(text, query=False, now=None, notices=None, detail=None):
         md += ["", item if item.startswith("QDII ") else "QDII " + item]
     if detail:
         md += [""] + detail
-    for version in VERSIONS:
+    display = VERSIONS
+    if comparisons:
+        display = (PRIMARY_VERSION, "V9.2", "V9.2+", "V10-H")
+        md += ["", "| 版本 | 建议 | 目标 | 原因 |", "|---|---|---|---|"]
+        for label,action,target,reason in _summary_rows(sections,info,now,display):
+            md.append("| %s | %s | %s | %s |" % (label,action,target,reason or "—"))
+    for version in display:
         md += _section_markdown(version, sections.get(version), info, now)
     md += ["", "---"]
     versions = "主推送 V12-R2"
@@ -420,7 +428,7 @@ def _target_delivered(receipt, index):
                for a in _target_attempts(receipt, index))
 
 
-def render_saved_query(path=LATEST, now=None):
+def render_saved_query(path=LATEST, now=None, comparisons=False):
     """Read-only query with explicit freshness and delivery/generation status."""
     now = now or store.now_local()
     directory = os.path.dirname(os.path.abspath(path))
@@ -455,7 +463,7 @@ def render_saved_query(path=LATEST, now=None):
             notices.append("这份信号尚无自动推送成功记录")
         state = ((journal or {}).get("account_states") or {}).get(store.PRIMARY_ACCOUNT)
         detail = store.momentum_detail(state, _names())
-        return build_markdown(text, query=True, now=now, notices=notices, detail=detail)[0]
+        return build_markdown(text, query=True, now=now, notices=notices, detail=detail, comparisons=comparisons)[0]
     except Exception:
         return "\n\n".join(["⚠️ 信号记录缺失或校验失败，当前没有可用操作建议，请检查生成任务。"]
                            + ["⚠️ " + notice for notice in notices])
@@ -536,45 +544,63 @@ def main(directory=None, now=None, attempts=3, sleeper=None, max_per_run=1):
                 sent_this_run += 1
                 receipt.update(status="sending", updated_at=current_time().isoformat())
                 store.atomic_json(receipt_path, receipt)
+                # Persist each acknowledged part before starting the next.
+                # Groups run concurrently; a slow or invalid route cannot starve the others.
+                lock = threading.Lock()
+                jobs = []
                 for index in pending:
-                    webhook, secret = targets[index - 1]
-                    attempt = dict(started_at=current_time().isoformat(), status="sending", target=index)
+                    previous_parts = _target_attempts(receipt,index)
+                    parts = [dict(status="pending") for _ in payloads]
+                    for prior in previous_parts:
+                        for j,part in enumerate(prior.get('parts',[])[:len(parts)]):
+                            if part.get('errcode')==0:
+                                parts[j] = dict(errcode=0,carried=True)
+                    attempt = dict(started_at=current_time().isoformat(),status="sending",
+                                   target=index,parts=parts)
                     receipt["attempts"].append(attempt)
-                    store.atomic_json(receipt_path, receipt)
-                    url = signed_url(webhook, secret) if secret else webhook
-                    parts = []
-                    for part_index, (part_title, part_md) in enumerate(payloads):
-                        if part_index:
-                            # 钉钉服务端分发不保证同毫秒到达顺序, 客户端可能错位;
-                            # 两条消息间固定留 5 秒间隔, 保证完整版先展示、大字版压轴。
-                            # 临近 14:55 截止时间隔自动缩短: 送达优先于顺序。
-                            left = (deadline - current_time()).total_seconds()
-                            sleeper(min(5, max(0, left - 8)))
-                        body = json.dumps({"msgtype": "markdown", "markdown": {
-                            "title": part_title,
-                            "text": part_md if secret else _ensure_keyword(part_md)}},
-                            ensure_ascii=False).encode("utf-8")
-                        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+                    jobs.append(attempt)
+                store.atomic_json(receipt_path,receipt)
+
+                def send_group(attempt):
+                    webhook, secret = targets[attempt['target']-1]
+                    parts = attempt['parts']
+                    for j,(part_title,part_md) in enumerate(payloads):
+                        if parts[j].get('errcode')==0:
+                            continue
+                        if j and not parts[0].get('carried'):
+                            left = (deadline-current_time()).total_seconds()
+                            sleeper(min(5,max(0,left-8)))
                         try:
-                            left = (deadline - current_time()).total_seconds()
-                            with urllib.request.urlopen(req, timeout=min(8, max(1, left - 1))) as response:
-                                payload = json.loads(response.read(65537).decode("utf-8"))
-                            code = payload.get("errcode")
-                            parts.append(dict(errcode=code if type(code) is int else None))
+                            left = (deadline-current_time()).total_seconds()
+                            if left<=1 or not store.signal_info(text,current_time())['actionable']:
+                                raise TimeoutError("expired")
+                            body = json.dumps({"msgtype":"markdown","markdown":{
+                                "title":part_title,"text":part_md if secret else _ensure_keyword(part_md)}},
+                                ensure_ascii=False).encode("utf-8")
+                            url = signed_url(webhook,secret) if secret else webhook
+                            req = urllib.request.Request(url,data=body,headers={"Content-Type":"application/json"})
+                            with urllib.request.urlopen(req,timeout=min(8,left-1)) as response:
+                                code = json.loads(response.read(65537).decode("utf-8")).get("errcode")
+                            result = dict(errcode=code) if type(code) is int else dict(error='InvalidResponse')
                         except Exception as exc:
-                            # A lost HTTP reply cannot prove whether the service sent it.
-                            parts.append(dict(error=type(exc).__name__))
-                    # 群送达 = 两条消息全部 errcode=0; 任一传输异常按不确定处理(可能已发出)。
-                    if all(part.get("errcode") == 0 for part in parts):
-                        attempt.update(status="sent", errcode=0)
-                    elif any("error" in part for part in parts):
-                        attempt.update(status="uncertain")
-                    else:
-                        attempt.update(status="rejected", errcode=next(
-                            (part["errcode"] for part in parts if part.get("errcode")), None))
-                    attempt["parts"] = parts
-                    receipt["updated_at"] = current_time().isoformat()
-                    store.atomic_json(receipt_path, receipt)
+                            result = dict(error=type(exc).__name__)
+                        with lock:
+                            parts[j] = result
+                            receipt['updated_at'] = current_time().isoformat()
+                            store.atomic_json(receipt_path,receipt)
+                    with lock:
+                        if all(p.get('errcode')==0 for p in parts):
+                            attempt.update(status='sent',errcode=0)
+                        elif any('error' in p for p in parts):
+                            attempt.update(status='uncertain')
+                        else:
+                            attempt.update(status='rejected',errcode=next(
+                                (p['errcode'] for p in parts if p.get('errcode')),None))
+                        receipt['updated_at'] = current_time().isoformat()
+                        store.atomic_json(receipt_path,receipt)
+
+                with ThreadPoolExecutor(max_workers=min(8,len(jobs))) as executor:
+                    list(executor.map(send_group,jobs))
                 if all(_target_delivered(receipt, i) for i in range(1, len(targets) + 1)):
                     receipt.update(status="sent", confirmed_at=current_time().isoformat())
                     store.atomic_json(receipt_path, receipt)
@@ -601,4 +627,9 @@ def main(directory=None, now=None, attempts=3, sleeper=None, max_per_run=1):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", default=SIGNAL_DIR)
-    raise SystemExit(main(directory=parser.parse_args().directory))
+    parser.add_argument("--compare-only",action="store_true",help="打印历史四版对照，不发消息")
+    args=parser.parse_args()
+    if args.compare_only:
+        print(render_saved_query(os.path.join(args.directory,"latest.txt"),comparisons=True))
+    else:
+        raise SystemExit(main(directory=args.directory))

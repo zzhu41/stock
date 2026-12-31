@@ -124,7 +124,7 @@ class ShadowAccountTests(unittest.TestCase):
                     lines = call(module, [], history(21), {A: 100., B: 100.}, DATES[21])
                 self.assertIn("JSON已入账", "\n".join(lines))
                 from push_signal import build_markdown
-                card = build_markdown("\n".join(lines), query=True)[0]
+                card = build_markdown("\n".join(lines), query=True, comparisons=True)[0]
                 if module is shadow_v92:
                     self.assertIn("CSV导出失败", card)
                 else:

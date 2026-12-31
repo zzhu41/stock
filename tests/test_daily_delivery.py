@@ -97,7 +97,8 @@ class DailyDeliveryTests(unittest.TestCase):
                 self.assertIn("⚠️", card)
 
     def test_both_premiums_and_missing_premium_notice_are_visible(self):
-        card, _ = push_signal.build_markdown(TEXT + "\nQDII 溢价: 获取失败", now=NOW)
+        text = MultiGroupDeliveryTests.PRIMARY_TEXT + "\n" + "\n".join(TEXT.splitlines()[-2:])
+        card, _ = push_signal.build_markdown(text + "\nQDII 溢价: 获取失败", now=NOW)
         self.assertIn("买入 **513120 港股创新药ETF**", card)
         self.assertIn("8.00%", card)
         self.assertIn("0.10%", card)
@@ -187,7 +188,7 @@ class DailyDeliveryTests(unittest.TestCase):
         store.atomic_json(self.directory / "delivery.json", receipt)
         with patch.object(daily_job, "run_child", side_effect=TimeoutError()) as child, redirect_stdout(io.StringIO()):
             self.assertEqual(daily_job.run_job(self.directory, now=NOW), 1)
-        self.assertEqual(child.call_args.args[1], 10.)
+        self.assertEqual(child.call_args.args[1], 30.)
         self.assertEqual(store.read_json(self.directory / "delivery.json")["status"], "uncertain")
         receipt.update(status="sent")
         receipt["attempts"] = [dict(status="sent", errcode=0)]
@@ -209,7 +210,11 @@ class DailyDeliveryTests(unittest.TestCase):
     def test_published_holidays_skip_but_unknown_year_is_not_assumed_closed(self):
         self.assertFalse(store.trading_day("2026-09-25"))
         self.assertTrue(store.trading_day("2026-09-28"))
-        self.assertIsNone(store.trading_day("2027-01-04"))
+        self.assertFalse(store.trading_day("2027-01-01"))
+        self.assertTrue(store.trading_day("2027-01-04"))
+        self.assertFalse(store.trading_day("2027-02-12"))
+        self.assertTrue(store.trading_day("2027-02-15"))
+        self.assertIsNone(store.trading_day("2028-01-04"))
         with redirect_stdout(io.StringIO()):
             self.assertEqual(daily_job.run_job(self.directory, now=datetime(2026, 9, 25, 14, 50),
                 generate=lambda: self.fail("holiday generation"), deliver=lambda: self.fail("holiday send")), 0)

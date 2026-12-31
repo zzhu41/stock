@@ -10,7 +10,11 @@ import unittest
 from unittest.mock import patch
 
 import push_signal
-from push_signal import build_markdown, is_current_signal
+from push_signal import is_current_signal
+from functools import partial
+
+# The offline comparison formatter is opt-in. Delivery remains primary-only.
+build_markdown = partial(push_signal.build_markdown, comparisons=True)
 
 NOW = datetime(2026, 9, 28, 14, 50, 30)
 DATE = '2026-09-28'
@@ -186,7 +190,7 @@ class PushSignalTests(unittest.TestCase):
             (root/'delivery.json').write_text(json.dumps(dict(signal_id=push_signal.store.digest(signal), status='uncertain')))
             before = {p.name:p.read_bytes() for p in root.iterdir()}
             with patch.object(push_signal.urllib.request, 'urlopen', side_effect=AssertionError('render cannot send')):
-                card = push_signal.render_saved_query(str(path), now=NOW)
+                card = push_signal.render_saved_query(str(path), now=NOW, comparisons=True)
             self.assertNotIn('0906', card); self.assertNotIn('旧无版本主建议', card)
             self.assertIn('今日信号生成失败', card); self.assertIn('尚未确认送达', card)
             self.assertIn('等待首次生成', section(card, 'V9.2+'))
@@ -195,7 +199,7 @@ class PushSignalTests(unittest.TestCase):
     def test_python36_import_and_render_when_available(self):
         binary = shutil.which('python3.6')
         if not binary: self.skipTest('Python3.6 executable unavailable')
-        code = "import push_signal; text,date=push_signal.build_markdown(''); assert 'V9.2+' in text"
+        code = "import push_signal; text,date=push_signal.build_markdown('',comparisons=True); assert 'V9.2+' in text"
         done = subprocess.run([binary, '-B', '-c', code], cwd=push_signal.BASE,
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=10)
         self.assertEqual(done.returncode, 0, done.stderr)

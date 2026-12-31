@@ -1,0 +1,21 @@
+{
+  "days": 62,
+  "dip_days": 30,
+  "held_overheat": 0,
+  "nonpositive_previous_mom20_no_dip": 13,
+  "reselected": 9,
+  "locked_panic": [
+    {
+      "date": "2026-11-03",
+      "code": "588080",
+      "end": "2026-11-06",
+      "remaining": 0.0908319185059423
+    },
+    {
+      "date": "2026-11-25",
+      "code": "563300",
+      "end": "2026-12-01",
+      "remaining": 0.10863509749303613
+    }
+  ]
+}

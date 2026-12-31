@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>V12-R2 · 动量轮动策略跟踪</title>
+<title>V14 · 动量轮动研究台</title>
 <style>
   :root {
     --bg: #0f1420; --card: #182032; --card2: #1e2840; --line: #2a3550;
@@ -67,15 +67,46 @@
   .legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
   #err { color: #ff7d7d; font-size: 13px; padding: 8px 0; display: none; }
 </style>
+<link rel="stylesheet" href="/static/desk.css">
 </head>
 <body>
-<header>
-  <h1>V12-R2 · 动量轮动策略跟踪</h1>
-  <span class="meta" id="metaInfo">加载中…</span>
-  <span class="spacer"></span>
-  <button id="btnRefresh">⟳ 重建数据</button>
-</header>
-
+<header class="mast">
+<div class="brand">
+<svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#63e0bf"/><path d="M8 25 16 15 23 23 32 11 M9 32 16 23 23 31 32 19" stroke="#0a2425" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>
+<h1>动量轮动 <span>研究台</span></h1>
+</div>
+<div class="spacer"></div>
+<span class="system" id="sysDate">正在读取快照…</span>
+<button type="button" id="reload" title="重新读取本机已保存的数据">刷新快照</button>
+<a href="#personal" class="vault">个人账本</a></header>
+<nav id="tabs" aria-label="研究台导航">
+<a href="#overview">策略总览</a><a href="#market">市场温度</a><a href="#race">影子竞赛</a><a href="#test">回测中心</a><a href="#lab">RSI 研究</a><a href="#shadow">自动旁路</a><a href="#archive">历史版本</a></nav>
+<div id="notice" role="status" hidden></div>
+<main>
+<section id="overview" data-section><div class="empty">正在读取已保存的模型状态…</div></section>
+<section id="market" data-section hidden></section>
+<section id="race" data-section hidden></section>
+<section id="test" data-section hidden>
+<div class="section-head"><div><h2>回测中心</h2><p>同一时间轴下比较两条独立模拟路径。仅使用收盘后已完成的历史行情。</p></div>
+<button id="exportReplay" disabled>导出逐日 CSV</button></div>
+<form id="replayForm" class="panel toolbar">
+<label>策略<select id="strategyId"></select></label>
+<label>对照<select id="reference"></select></label>
+<label>成交时点<select id="clockId"><option value="close">同日收盘</option><option value="open">次日开盘</option><option value="lag">次日收盘</option></select></label>
+<label>单边成本（bp）<input type="number" required min="0" max="100" step=".1" id="bps" value="1"></label>
+<label>起始日<input type="date" id="fromDate" value="2014-01-02" required></label>
+<label>截止日<input type="date" id="toDate" value="2026-09-24" required></label>
+<button type="submit" class="fill">计算</button>
+</form>
+<div class="row between presets"><div class="row"><button data-preset="standard">网站口径</button><button data-preset="fee">同收高成本</button><button data-preset="delay">次开高成本</button><button data-preset="post">上线后区间</button><button data-preset="full">完整收盘</button></div>
+<label><input type="checkbox" id="curveLog" checked> 对数轴</label></div>
+<div id="replayResults" aria-live="polite"></div>
+</section>
+<section id="lab" data-section hidden></section>
+<section id="shadow" data-section hidden></section>
+<section id="archive" data-section hidden>
+<div class="section-head"><div><h2>历史版本</h2><p id="metaInfo">正在读取历史数据…</p></div>
+<button id="btnRefresh">重建缓存</button></div>
 <div id="banner">⏳ 正在重建回测缓存（全量约 3 分钟），完成后自动刷新…</div>
 <div id="err"></div>
 
@@ -106,25 +137,6 @@
 
 <div id="chart"><div id="chartDiv"></div></div>
 
-<div class="panel" id="ledger">
-  <h2>实盘账本（独立于上方研究回测） <span class="meta">记账自下一信号周期(交易日14:50)起生效 · 同 <code>record.py</code></span>
-    <button id="btnLedgerReload" style="float:right" title="刷新账本">⟳</button></h2>
-  <div id="ledgerGrid">
-    <div>
-      <div id="ledgerStatus">加载中…</div>
-      <div id="ledgerForm"></div>
-      <div id="ledgerMsg"></div>
-    </div>
-    <div>
-      <div class="lbl" style="margin-bottom:6px">最近记账</div>
-      <div class="scroll" style="max-height:170px"><table id="tblLedger">
-        <thead><tr><th>时间</th><th>动作</th><th>标的</th><th>价格</th><th>份数</th><th>金额</th></tr></thead>
-        <tbody></tbody>
-      </table></div>
-    </div>
-  </div>
-</div>
-
 <div id="tables">
   <div class="panel"><h2>历史模型换仓记录 <span class="meta" id="tradeCount"></span></h2>
     <div class="scroll"><table id="tblTrades">
@@ -140,6 +152,32 @@
   </div>
 </div>
 
+
+</section>
+<section id="personal" data-section hidden>
+<div class="section-head"><div><h2>个人账本</h2><p>独立记账，不自动读取，不提交交易订单。</p></div>
+<div class="row"><button type="button" id="unlock" class="fill">打开账本</button><button id="forget">锁定</button></div></div>
+<div class="panel" id="ledger">
+  <h2>独立实盘账本 <span class="meta">记账自下一信号周期(交易日14:50)起生效 · 同 <code>record.py</code></span>
+    <button id="btnLedgerReload" style="float:right" title="刷新账本">⟳</button></h2>
+  <div id="ledgerGrid">
+    <div>
+      <div id="ledgerStatus">仅在授权后手动读取个人账本。</div>
+      <div id="ledgerForm"></div>
+      <div id="ledgerMsg"></div>
+    </div>
+    <div>
+      <div class="lbl" style="margin-bottom:6px">最近记账</div>
+      <div class="scroll" style="max-height:170px"><table id="tblLedger">
+        <thead><tr><th>时间</th><th>动作</th><th>标的</th><th>价格</th><th>份数</th><th>金额</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+</section>
+</main><footer>动量轮动研究台　·　北京时间 UTC+8　·　模拟结果仅供研究，系统不自动下单。</footer>
 <script src="/static/echarts.min.js"></script>
 <script>
 /* 标的色板(与策略池一致) */
@@ -173,6 +211,7 @@ function addMonths(d, m) {
 }
 
 function applyQuick(q) {
+  if (!state.range) return;
   state.quick = q;
   const last = state.range[1], first = state.range[0];
   if (q === "all") { state.start = null; state.end = null; }
@@ -232,7 +271,7 @@ async function loadMeta() {
   sv.innerHTML = ""; sc.innerHTML = "";
   versions.forEach(v => {
     const annual = (v.metrics || {}).ann;
-    const suffix = finite(annual) ? ` · 历史年化 ${fmtPct(annual)}` : "";
+    const suffix = finite(annual) ? ` · ${v.metadata?.forward ? "冻结段年化":"历史年化"} ${fmtPct(annual)}` : "";
     sv.appendChild(new Option(`${v.label}${suffix}`, v.id));
   });
   sc.appendChild(new Option("无", ""));
@@ -262,14 +301,14 @@ function renderVersionInfo(s) {
   const basis = bases[meta.basis] || meta.basis || "历史数据（以版本说明为准）";
   const kinds = {frozen_research:"冻结研究回测", research_backtest:"研究回测",
     frozen_control:"冻结同口径对照", legacy_backtest:"旧版历史回测", legacy:"旧版历史回测"};
-  const kind = kinds[meta.kind] || (["v12-r2", "v10-h"].includes(state.version) ? "冻结研究回测" :
+  const kind = meta.metadata?.forward ? "冻结历史 + 前向衔接" : kinds[meta.kind] || (["v12-r2", "v10-h"].includes(state.version) ? "冻结研究回测" :
     (state.version === "v9.2-tr" ? "冻结同口径对照" : "历史模型回测"));
   const warnings = textList(meta.warnings);
   if (s.comparison_warning) warnings.unshift(s.comparison_warning);
   $("#versionInfo").style.borderLeftColor = versionColor(state.version);
   $("#versionInfo").innerHTML = `<h2>${esc(s.label)} · ${esc(kind)}</h2>
     <div class="context-line">数据口径：${esc(basis)} · 历史截止 ${esc(range[1])}</div>
-    <div class="context-line">收益、曲线与区间末持仓均为历史研究结果，不代表当前实盘或下方影子账户业绩。</div>
+    <div class="context-line">${meta.metadata?.forward ? "冻结研究截至 2026/09/24，9/28 按旧仓收盘价衔接，9/29 起接入 14:50 虚拟账户。下拉框按冻结段，下方统计按所选区间。":"历史模型持仓仅代表所选区间末状态。"}</div>
     ${meta.metrics_note ? `<div class="context-line">${esc(meta.metrics_note)}</div>` : ""}
     ${warnings.map(note => `<div class="context-warning">${esc(note)}</div>`).join("")}`;
 }
@@ -306,7 +345,7 @@ function renderShadow(signal) {
     ${signal.reason ? `<div class="context-line">${esc(signal.reason)}</div>` : ""}
     ${signal.preview && signal.preview.code ? `<div class="context-warning">历史预览 ${esc(signal.preview.date || "—")}：<strong>${esc(signal.preview.code)} ${esc(signal.preview.name || "")}</strong>，非今日买入指令；不计入前向账户。</div>` : ""}
     ${notes.map(note => `<div class="context-warning">${esc(note)}</div>`).join("")}
-    <div class="context-line">前向净值从首次有效信号以1起算；独立影子不下单，也不与上方历史回测净值拼接。</div>`;
+    <div class="context-line">前向账户从首次有效信号以 1 起算，仅虚拟记账。V12-R2 历史图在冻结段后衔接了观察净值，图中净值与独立账户的起点不同。</div>`;
 }
 
 function segColor(code) { return POOL_COLORS[code] || "#888"; }
@@ -469,7 +508,7 @@ async function loadSeries() {
     state.series = s;
     renderVersionInfo(s); renderShadow(s.signal || (state.meta || {}).signal);
     renderStats(s); renderChart(s); renderTables(s);
-    loadLedger();
+
   } catch (e) {
     if (request !== seriesRequest || e.building) return;
     $("#err").textContent = "加载失败: " + e.message + (state.series ? "；下方仍为上次成功加载的 " + state.series.label + " 历史结果。" : "");
@@ -477,6 +516,7 @@ async function loadSeries() {
   }
 }
 
+let authToken = "", ledgerSession=0;
 /* ---- 实盘账本(record.py 网页入口) ---- */
 const LEDGER = { data: null, fetched: 0 };
 
@@ -491,11 +531,11 @@ async function recordApi(body) {
   const r = await fetch("/api/record", {
     method: "POST",
     headers: { "Content-Type": "application/json",
-               "X-Token": localStorage.getItem("stock_web_token") || "" },
+               "X-Token": authToken },
     body: JSON.stringify(body)
   });
   const j = await r.json().catch(() => ({}));
-  if (r.status === 403) throw { needToken: true, message: j.error || "需要访问令牌" };
+  if (r.status === 403) throw { needToken: j.need_token, message: j.error || "需要访问令牌" };
   if (!r.ok || !j.ok) throw new Error(j.error || ("HTTP " + r.status));
   return j;
 }
@@ -518,13 +558,9 @@ async function doRecord(action, code, price, amount) {
     loadLedger(true);
   } catch (e) {
     if (e.needToken) {
-      const t = prompt("服务端要求访问令牌, 请输入(将保存在本浏览器):",
-                       localStorage.getItem("stock_web_token") || "");
-      if (t != null) { localStorage.setItem("stock_web_token", t.trim());
-                       return doRecord(action, code, price, amount); }
-      return;
+      return ledgerMsg("授权已失效，请重新打开账本。",true);
     }
-    ledgerMsg("✗ 记账失败: " + e.message, true);
+    ledgerMsg("记账失败 · " + e.message, true);
   }
 }
 
@@ -539,8 +575,8 @@ function renderLedger(d) {
     const cur = q[pf.holding];
     const pnl = cur && pf.cost ? (cur / pf.cost - 1) * 100 : null;
     const mv = cur ? pf.shares * cur : null;
-    html = `<div class="big">${names[pf.holding] || pf.holding} <span class="meta">${pf.holding}</span> ${modelBadge(pf, names)}</div>
-      <div class="s" style="margin-top:6px">${pf.shares} 份 · 成本 ${(+pf.cost).toFixed(3)} (${pf.entry_date || "-"}) · 现价 ${cur ? cur.toFixed(3) : "—"} · 市值 ${mv != null ? mv.toFixed(0) : "—"} 元 · 浮盈 <span class="${cls(pnl)}">${fmtPct(pnl)}</span></div>
+    html = `<div class="big">${esc(names[pf.holding] || pf.holding)} <span class="meta">${pf.holding}</span> ${modelBadge(pf, names)}</div>
+      <div class="s" style="margin-top:6px">${esc(pf.shares)} 份 · 成本 ${(+pf.cost).toFixed(3)} (${esc(pf.entry_date || "-")}) · 现价 ${cur ? cur.toFixed(3) : "—"} · 市值 ${mv != null ? mv.toFixed(0) : "—"} 元 · 浮盈 <span class="${cls(pnl)}">${fmtPct(pnl)}</span></div>
       <div class="s" style="margin-top:4px">现金 ${(pf.cash || 0).toFixed(0)} 元 · 累计已实现盈亏 ${(pf.realized || 0).toFixed(0)} 元</div>`;
   } else {
     html = `<div class="big">空仓 ${modelBadge(pf, names)}</div>
@@ -551,7 +587,7 @@ function renderLedger(d) {
   const f = $("#ledgerForm");
   if (pf.holding) {
     f.innerHTML = `
-      <span class="lbl">卖出 ${names[pf.holding] || pf.holding}(全部)</span>
+      <span class="lbl">卖出 ${esc(names[pf.holding] || pf.holding)}(全部)</span>
       <input type="number" id="sellPrice" step="0.001" min="0" placeholder="卖出价">
       <button type="button" id="btnFillPrice">取现价</button>
       <button type="button" id="btnDoSell" style="border-color:var(--down);color:var(--down)">确认卖出</button>`;
@@ -578,21 +614,23 @@ function renderLedger(d) {
 
   const tb = document.querySelector("#tblLedger tbody");
   tb.innerHTML = (d.recent_trades || []).map(r =>
-    `<tr><td>${r[0]}</td><td>${r[1] === "buy" ? '<span class="up">买入</span>' : '<span class="down">卖出</span>'}</td>
-     <td>${r[3] || r[2]}</td><td>${(+r[4]).toFixed(3)}</td><td>${r[5]}</td><td>${(+r[6]).toFixed(0)}</td></tr>`
+    `<tr><td>${esc(r[0])}</td><td>${r[1] === "buy" ? '<span class="up">买入</span>' : '<span class="down">卖出</span>'}</td>
+     <td>${esc(r[3] || r[2])}</td><td>${(+r[4]).toFixed(3)}</td><td>${esc(r[5])}</td><td>${(+r[6]).toFixed(0)}</td></tr>`
   ).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--dim)">暂无记账记录</td></tr>`;
 }
 
 async function loadLedger(force) {
+  const request=++ledgerSession;
   if (!force && LEDGER.data && Date.now() - LEDGER.fetched < 15000)
     return renderLedger(LEDGER.data);   // 15s 内重渲染即可, 不重复拉行情
   try {
-    const d = await api("/api/portfolio");
+    const d = await privateApi("/api/portfolio");
+    if(request!==ledgerSession || $("#personal").hidden) return;
     LEDGER.data = d; LEDGER.fetched = Date.now();
     renderLedger(d);
   } catch (e) {
     if (e.building) return;
-    $("#ledgerStatus").innerHTML = `<span style="color:#ff7d7d">账本加载失败: ${e.message}</span>`;
+    $("#ledgerStatus").innerHTML = `<span style="color:#ff7d7d">账本加载失败 · ${esc(e.message)}</span>`;
   }
 }
 
@@ -624,14 +662,39 @@ $("#inpEnd").addEventListener("change", e => {
   document.querySelectorAll("#quickBtns button").forEach(b => b.classList.remove("active"));
   loadSeries(); });
 $("#btnRefresh").addEventListener("click", async () => {
-  await api("/api/refresh", { method: "POST" }); showBuilding();
+  try { await privateApi("/api/refresh", {method:"POST"}); showBuilding(); } catch(e) { $("#err").textContent=e.message; $("#err").style.display="block"; }
 });
 $("#btnLedgerReload").addEventListener("click", () => loadLedger(true));
 window.addEventListener("resize", () => chart && chart.resize());
 
-(async () => { try { await loadMeta(); applyQuick("all"); } catch (e) {
-  if (!e.building) { $("#err").textContent = "初始化失败: " + e.message;
-    $("#err").style.display = "block"; } } })();
+let archiveLoaded = false;
+async function openArchive(){
+  if(archiveLoaded) { chart?.resize(); return; }
+  try { await loadMeta(); archiveLoaded = true; applyQuick("all"); } catch(e) {
+    if(!e.building){ $("#err").textContent="初始化失败 · "+e.message; $("#err").style.display="block"; }
+  }
+}
+async function privateApi(path,opts={}) {
+  const ask = () => fetch(path,{...opts,headers:{"X-Token":authToken}});
+  let r = await ask();
+  if(path==="/api/portfolio" && $("#personal").hidden) throw Error("账本已锁定");
+  if(r.status===403 && (await r.clone().json()).need_token){
+    if(!isSecureContext) throw Error("请通过 HTTPS 或本机安全连接使用授权功能。");
+    authToken = (prompt("请输入访问令牌，仅在当前页面内存中使用。") || "").trim();
+    if(!authToken) throw Error("已取消授权");
+    r=await ask();
+  }
+  const payload=await r.json();
+  if(!r.ok) throw Error(payload.error || "访问失败");
+  return payload;
+}
+$("#unlock").onclick=()=>loadLedger(true);
+$("#forget").onclick=()=>{
+  ledgerSession++; authToken=""; LEDGER.data=null; LEDGER.fetched=0;
+  $("#ledgerStatus").textContent="账本已锁定";
+  $("#ledgerMsg").textContent=""; $("#ledgerForm").innerHTML="";
+  $("#tblLedger tbody").innerHTML="";
+};
 </script>
-</body>
-</html>
+<script src="/static/desk.js"></script>
+</body></html>

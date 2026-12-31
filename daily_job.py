@@ -86,6 +86,19 @@ def run_job(directory=store.SIGNALS, now=None, generate=None, deliver=None):
                 store.repair_projections(journal, directory)
                 store.atomic_json(status_path, dict(date=date, status="ready",
                     signal_id=journal["signal_id"], finished_at=clock().isoformat()))
+            if (deliver is None and fixed_now is None and directory.resolve()==store.SIGNALS.resolve()
+                    and store.primary_target(journal)):
+                # V14 must not hold up delivery. It has its own lock and hard
+                # execution window; a later cron attempt handles process failure.
+                try:
+                    log = ROOT / 'data' / 'rsi_lab' / 'v14.log'
+                    log.parent.mkdir(parents=True,exist_ok=True)
+                    with log.open('a') as stream:
+                        subprocess.Popen(['/usr/bin/timeout','35',sys.executable,'-B','-m','v14'],
+                            cwd=str(ROOT),stdin=subprocess.DEVNULL,stdout=stream,stderr=stream,
+                            start_new_session=True,env=dict(os.environ,OPENBLAS_NUM_THREADS='1'))
+                except Exception as exc:
+                    print('V14 启动失败',type(exc).__name__)
             if deliver is None:
                 # A socket read timeout does not bound DNS or a trickling body.
                 # Production delivery gets its own process-group wall deadline.
@@ -94,7 +107,7 @@ def run_job(directory=store.SIGNALS, now=None, generate=None, deliver=None):
                     return 1
                 try:
                     output = run_child([sys.executable, "-B", str(ROOT / "push_signal.py"),
-                                        "--directory", str(directory)], min(10., remaining))
+                                        "--directory", str(directory)], min(30., remaining))
                     print(output.strip())
                     return 0
                 except Exception as exc:

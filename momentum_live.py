@@ -95,6 +95,19 @@ def _failure_note(label, diagnostics):
     return "本次无有效估算"
 
 
+def render_table(rows, mode, date, quote_label):
+    """Explicit comparison for offline readers. The bot still uses render_answer."""
+    title = "动量实时估算" if mode=="live" else "动量最新信号"
+    lines = ["%s | 数据 %s | %s" % (title,date,quote_label),"",
+             "| 版本 | 建议 | 买什么 | 原因 |","|---|---|---|---|"]
+    for label,action,target,reason in rows:
+        fields = (label,action or "—",target if action and target else "—",reason or "—")
+        lines.append("| "+" | ".join(_cell(x) for x in fields)+" |")
+    if mode=="live":
+        lines.extend(["","按所示行情时点实时估算，不写入任何账户。正式信号以 14:50 推送为准。"])
+    return "\n".join(lines)
+
+
 def render_answer(rows, mode, date, quote_label, detail=None):
     """Single-version reply: the action headline is the biggest element."""
     title = "📊 动量实时估算" if mode == "live" else "📊 动量最新信号"

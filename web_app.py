@@ -19,6 +19,7 @@
 运行: python3.8 web_app.py   (或 systemd: stock-web.service)
 """
 import csv
+import hmac
 import json
 import math
 import os
@@ -31,6 +32,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from market_data import UNIVERSE, fetch_realtime
 from web_signals import v10_signal, v12_signal
+from dashboard.desk import snapshot
+from dashboard.rsi2 import report as rsi2_report
+from dashboard.replay import replay
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(BASE, "signals", "web_cache.json")
@@ -41,7 +45,7 @@ TRADING_DAYS = 244
 
 PORTFOLIO = os.path.join(BASE, "portfolio.json")
 TRADES = os.path.join(BASE, "trades.csv")
-RECORD_TOKEN = os.environ.get("STOCK_WEB_TOKEN", "")  # 空 = 不启用令牌校验
+RECORD_TOKEN = os.environ.get("STOCK_WEB_TOKEN", "")  # 空时仅限直接本机访问
 _record_lock = threading.Lock()  # 串行化记账请求: 防多线程并发写 portfolio.json
 
 _cache = {"mtime": 0, "data": None}
@@ -172,6 +176,8 @@ def holding_info(ver):
 
 def version_info(vid, ver):
     metadata = dict(ver.get("metadata", {}))
+    if metadata.get("forward"):
+        metadata["shadow_nav_included"] = True
     daily = ver.get("daily", [])
     convention = ver.get("metrics_convention")
     note = ("收益包含所选首日，基期为前一观察日净值；全程从1起算，按每年244个交易日年化"
@@ -341,14 +347,14 @@ def run_record(body):
         price = float(body.get("price"))
     except (TypeError, ValueError):
         return False, "价格无效"
-    if price <= 0:
+    if not math.isfinite(price) or price <= 0:
         return False, "价格须为正数"
     if action == "buy":
         try:
             amount = float(body.get("amount"))
         except (TypeError, ValueError):
             return False, "金额无效"
-        if amount <= 0:
+        if not math.isfinite(amount) or amount <= 0:
             return False, "金额须为正数"
         argv = [sys.executable, os.path.join(BASE, "record.py"), "buy", code,
                 "%.3f" % price, "%.2f" % amount]
@@ -383,6 +389,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Frame-Options", "DENY")
         self.send_header("Cache-Control", "public, max-age=86400" if ctype.startswith("application/javascript") else "no-store")
         self.end_headers()
         self.wfile.write(data)
@@ -397,7 +406,28 @@ class Handler(BaseHTTPRequestHandler):
         except OSError:
             self._send(404, "not found", "text/plain; charset=utf-8")
 
+    def _private(self):
+        """Do not trust forwarded addresses, Host alone, or cross-site requests."""
+        if self.headers.get("Sec-Fetch-Site", "none") not in ("none", "same-origin"):
+            return False
+        host = self.headers.get("Host", "").lower()
+        origin = self.headers.get("Origin")
+        if origin and origin.lower() not in ("http://"+host, "https://"+host):
+            return False
+        if RECORD_TOKEN:
+            return hmac.compare_digest(self.headers.get("X-Token", "").encode(), RECORD_TOKEN.encode())
+        return (self.client_address[0] in ("127.0.0.1", "::1")
+                and host.split(":")[0] in ("localhost", "127.0.0.1")
+                and not any(name in self.headers for name in ("Forwarded","X-Forwarded-For","X-Real-IP")))
+
+    def _denied(self):
+        self.close_connection = True
+        return self._json({"ok": False, "need_token": bool(RECORD_TOKEN),
+                           "error": "需授权访问" if RECORD_TOKEN else "账本及缓存重建仅限本机访问"}, 403)
+
     def do_POST(self):
+        if not self._private():
+            return self._denied()
         if self.path == "/api/refresh":
             triggered = maybe_trigger_build(force=True)
             self._json({"ok": True, "triggered": triggered, "building": is_building()})
@@ -407,12 +437,14 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": "unknown"}, 404)
 
     def api_record(self):
-        if RECORD_TOKEN and self.headers.get("X-Token", "") != RECORD_TOKEN:
-            return self._json({"ok": False, "error": "访问令牌无效或未提供",
-                               "need_token": True}, 403)
         try:
             n = int(self.headers.get("Content-Length") or 0)
+            if not 0<n<=4096:
+                self.close_connection = True
+                raise ValueError("bad length")
             body = json.loads(self.rfile.read(n).decode("utf-8") or "{}")
+            if not isinstance(body,dict):
+                raise ValueError("bad record")
         except Exception:
             return self._json({"ok": False, "error": "请求体不是合法 JSON"}, 400)
         ok, msg = run_record(body)
@@ -426,11 +458,29 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/static/echarts.min.js":
             return self._file(os.path.join(STATIC_DIR, "echarts.min.js"),
                               "application/javascript; charset=utf-8")
+        if path == "/static/desk.js":
+            return self._file(os.path.join(STATIC_DIR, "desk.js"), "text/javascript; charset=utf-8")
+        if path == "/static/desk.css":
+            return self._file(os.path.join(STATIC_DIR, "desk.css"), "text/css; charset=utf-8")
+        if path == "/api/rsi2":
+            return self._json(rsi2_report())
+        if path == "/api/desk":
+            return self._json(snapshot())
+        if path == "/api/replay":
+            try:
+                value = replay(urllib.parse.parse_qs(qs, max_num_fields=8))
+            except (ValueError, OverflowError):
+                return self._json({"error": "请检查日期、版本、成交时点和单边费用。"},400)
+            except (OSError, KeyError, TypeError, IndexError):
+                return self._json({"error": "所选回测档案尚不可用，请查看历史版本。"},503)
+            return self._json(value)
         if path == "/api/meta":
             return self.api_meta()
         if path == "/api/series":
             return self.api_series(urllib.parse.parse_qs(qs))
         if path == "/api/portfolio":
+            if not self._private():
+                return self._denied()
             return self._json(portfolio_state())
         self._json({"error": "unknown"}, 404)
 

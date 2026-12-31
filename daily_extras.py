@@ -212,8 +212,32 @@ def collect(payload):
     def run_r2():
         # Isolate import/frozen-configuration failures to this version too.
         from v12_live import runtime as r2_runtime
+        def r2_view(*args, **kwargs):
+            current = checked_view(*args, **kwargs)
+            # Preserve just the already verified current-day entitlements.
+            # The independent V14 ledger may hold a different ETF tomorrow.
+            # Do not mutate the shared view or any decision input.
+            metadata = dict(current.get('metadata', {}))
+            # Include the exact quote evidence in the atomic original commit.
+            # If writing the independent mirror fails, a retry can reproduce it
+            # without a new network request or a second observation.
+            metadata['official_quotes'] = {
+                code: {field: q[field] for field in
+                       ('date','price','open','prev_close','volume','timestamp') if field in q}
+                for code,q in quotes.items()
+            }
+            try:
+                from v14.fairvalue import read as authorized_fair_value
+                metadata['verified_values'] = authorized_fair_value(quotes,date)
+            except (ImportError, OSError, ValueError, TypeError):
+                metadata['verified_values'] = {}
+            metadata['today_actions'] = {
+                code: events[date] for code, events in current.get('actions', {}).items()
+                if date in events
+            }
+            return dict(current, metadata=metadata)
         return r2_runtime.run(quotes, date, state_path=stage / 'shadow_v12_r2.json',
-                              now=clock(), build_view=checked_view, observe=observe)
+                              now=clock(), build_view=r2_view, observe=observe)
 
     jobs = (
         ('V12-R2', 'shadow_v12_r2.json', run_r2),

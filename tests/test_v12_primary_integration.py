@@ -115,7 +115,10 @@ class PrimaryTransactionTests(unittest.TestCase):
         self.assertEqual(new["start_date"],DAY)
         self.assertEqual(new["candidate_id"],r2_ledger.CANDIDATE_ID)
         self.assertNotEqual(new["candidate_id"],saved["account_states"]["shadow_v10.json"]["candidate_id"])
-        card_text,_ = push_signal.build_markdown(saved["text"],now=NOW)
+        plain,_ = push_signal.build_markdown(saved["text"],now=NOW)
+        self.assertIn("**主推送 V12-R2**",plain)
+        self.assertNotIn("**影子 V9.2**",plain)
+        card_text,_ = push_signal.build_markdown(saved["text"],now=NOW,comparisons=True)
         main = main_card(card_text)
         self.assertIn("主推送标的: **518880",main)
         self.assertNotIn("513100",main)
@@ -140,7 +143,7 @@ class PrimaryTransactionTests(unittest.TestCase):
         self.assertIsNone(self.run_main())
         self.assertEqual((self.root/"daily_state.json").read_bytes(),before)
         self.assertFalse((self.root/PRIMARY).exists())
-        rendered,_ = push_signal.build_markdown(text,now=NOW)
+        rendered,_ = push_signal.build_markdown(text,now=NOW,comparisons=True)
         self.assertIn("主推送本次无有效建议",rendered)
         self.assertNotIn("513100",main_card(rendered))
         self.assertIn("影子建议标的:",rendered)
@@ -159,7 +162,7 @@ class PrimaryTransactionTests(unittest.TestCase):
         self.assertEqual(record["account_states"][PRIMARY],old)
         self.assertNotIn(PRIMARY,record["updated_accounts"])
         self.assertEqual((self.root/PRIMARY).read_bytes(),primary_bytes)
-        rendered,_ = push_signal.build_markdown(record["text"],now=self.moment[0])
+        rendered,_ = push_signal.build_markdown(record["text"],now=self.moment[0],comparisons=True)
         self.assertIn("无有效建议",main_card(rendered))
         self.assertNotIn("主推送标的:",rendered)
         self.assertIn("影子建议标的:",rendered)
@@ -246,7 +249,7 @@ class PrimaryTransactionTests(unittest.TestCase):
             "from datetime import datetime",
             "spec=importlib.util.spec_from_file_location('formatter',%r)" % str(Path(push_signal.__file__).resolve()),
             "module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)",
-            "text=module.render_saved_query(path=%r,now=datetime(2026,9,29,14,50,30))" % str(self.root/"latest.txt"),
+            "text=module.render_saved_query(path=%r,comparisons=True,now=datetime(2026,9,29,14,50,30))" % str(self.root/"latest.txt"),
             "assert '主推送标的: **518880' in text",
             "assert '**影子 V9.2**' in text and '**影子 V10-H**' in text",
         ])
